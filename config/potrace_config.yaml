@@ -1,0 +1,36 @@
+# Potrace Strategy Configuration
+# This strategy uses Potrace for industry-standard vectorization
+
+preprocessing:
+  # Morphological cleanup for binary image preparation
+  morphological_cleanup: true
+  kernel_size: [2, 2]
+
+potrace:
+  # Minimum area for a path (in pixels)
+  # Smaller values capture more detail but may include noise
+  turdsize: 2
+  
+  # Corner threshold (0-1)
+  # Lower values = more corner detection, more complex paths
+  # Higher values = smoother curves, fewer corners
+  alphamax: 0.8
+  
+  # Optimization tolerance
+  # Lower values = more precise but more complex paths
+  # Higher values = simpler paths but may lose detail
+  opttolerance: 0.15
+  
+  # Output scale factor
+  # 1.0 = original size, 0.5 = half size, 2.0 = double size
+  scale: 1.0
+
+output:
+  # Stroke width for converted paths
+  stroke_width: 1.0
+  
+  # Stroke color
+  stroke_color: "black"
+  
+  # Fill color (usually "none" for stroke-based output)
+  fill_color: "none"

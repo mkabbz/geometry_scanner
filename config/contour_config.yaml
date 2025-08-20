@@ -1,0 +1,54 @@
+# Contour Strategy Configuration
+# This strategy detects contours and converts them to SVG paths
+
+contour_detection:
+  # Contour retrieval mode
+  # RETR_EXTERNAL: Only external contours
+  # RETR_TREE: All contours with hierarchy
+  # RETR_LIST: All contours without hierarchy
+  mode: 0  # cv2.RETR_EXTERNAL
+  
+  # Contour approximation method
+  # CHAIN_APPROX_SIMPLE: Compresses horizontal, vertical, and diagonal segments
+  # CHAIN_APPROX_TC89_KCOS: Teh-Chin chain approximation algorithm
+  method: 2  # cv2.CHAIN_APPROX_SIMPLE
+  
+  # Minimum contour area (in pixels)
+  # Smaller values = more detail but may include noise
+  min_area: 20
+  
+  # Maximum contour area (in pixels)
+  # Larger values = include bigger shapes
+  max_area: 500000
+
+contour_processing:
+  # Contour simplification factor
+  # Higher values = more simplification (fewer points)
+  # Lower values = more detail (more points)
+  simplify_epsilon: 0.5
+  
+  # Smoothing factor for paths (0.0 to 1.0)
+  # Higher values = smoother curves
+  smooth_factor: 0.3
+  
+  # Remove internal holes in contours
+  remove_holes: true
+  
+  # Merge close contours
+  merge_close: true
+
+svg_output:
+  # Stroke width for all paths
+  stroke_width: 1.0
+  
+  # Stroke color
+  stroke_color: "#000000"
+  
+  # Fill color (none for stroke-only)
+  fill_color: "none"
+  
+  # Line cap style (round, butt, square)
+  line_cap: "round"
+  
+  # Line join style (round, miter, bevel)
+  line_join: "round"

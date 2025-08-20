@@ -1,0 +1,47 @@
+# Line Tracing Strategy Configuration
+# This strategy creates clean stroke-based paths from detected line segments
+
+line_detection:
+  # Minimum line length (in pixels)
+  # Shorter lines = more detail but may include noise
+  min_line_length: 15
+  
+  # Maximum gap between line segments
+  # Larger gaps = more connected lines but may connect unrelated segments
+  max_line_gap: 3
+  
+  # Threshold for line detection
+  # Lower values = more sensitive detection
+  threshold: 30
+  
+  # Distance resolution for Hough transform
+  rho: 1
+  
+  # Angle resolution for Hough transform (in radians)
+  theta: 0.0174533  # pi/180
+
+line_processing:
+  # Degrees threshold for merging similar lines
+  merge_threshold: 5.0
+  
+  # Extend lines to intersections
+  extend_lines: true
+  
+  # Smooth the final paths
+  smooth_paths: true
+
+svg_output:
+  # Stroke width for all lines
+  stroke_width: 1.2
+  
+  # Stroke color
+  stroke_color: "#000000"
+  
+  # Fill color (none for stroke-only)
+  fill_color: "none"
+  
+  # Line cap style (round, butt, square)
+  line_cap: "round"
+  
+  # Line join style (round, miter, bevel)
+  line_join: "round"
