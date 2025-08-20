@@ -430,6 +430,10 @@ class ExperimentalVectorizerGUI:
                 elif sub_option == 'noise_removal':
                     config['binarization']['noise_removal'] = {'enabled': var.get()}
         
+            elif step == 'vectorization':
+                if sub_option == 'include_paper_grain':
+                    config['vectorization']['include_paper_grain'] = {'enabled': var.get()}
+        
         # Debug output
         print(f"GUI sub-options config: {config}")
         return config

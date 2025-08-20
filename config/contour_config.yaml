@@ -6,7 +6,7 @@ contour_detection:
   # RETR_EXTERNAL: Only external contours
   # RETR_TREE: All contours with hierarchy
   # RETR_LIST: All contours without hierarchy
-  mode: 0  # cv2.RETR_EXTERNAL
+  mode: 2  # cv2.RETR_LIST - find all contours
   
   # Contour approximation method
   # CHAIN_APPROX_SIMPLE: Compresses horizontal, vertical, and diagonal segments
@@ -14,8 +14,9 @@ contour_detection:
   method: 2  # cv2.CHAIN_APPROX_SIMPLE
   
   # Minimum contour area (in pixels)
-  # Smaller values = more detail but may include noise
-  min_area: 20
+  # Lower values = detect softer, smaller lines
+  # Higher values = only detect prominent shapes
+  min_area: 3  # Reduced to capture very faint lines
   
   # Maximum contour area (in pixels)
   # Larger values = include bigger shapes
@@ -23,23 +24,35 @@ contour_detection:
 
 contour_processing:
   # Contour simplification factor
-  # Higher values = more simplification (fewer points)
-  # Lower values = more detail (more points)
-  simplify_epsilon: 0.5
+  # Higher values = more simplification (fewer points, smoother curves)
+  # Lower values = more detail (more points, more precise)
+  simplify_epsilon: 0.3  # Reduced to preserve more detail from faint lines
   
   # Smoothing factor for paths (0.0 to 1.0)
   # Higher values = smoother curves
-  smooth_factor: 0.3
+  smooth_factor: 0.4  # Increased for smoother appearance
   
   # Remove internal holes in contours
   remove_holes: true
   
   # Merge close contours
   merge_close: true
+  
+  # Additional smoothing parameters
+  gaussian_smooth_kernel: 1.5  # Subtle Gaussian smoothing kernel size
+  path_smoothing_iterations: 2  # Number of smoothing passes
+  
+  # Geometric precision parameters (ruler and compass imitation)
+  straighten_lines: true  # Detect and straighten nearly straight lines
+  straight_line_threshold: 0.95  # Threshold for considering a line "straight" (0.95 = 95% straight)
+  perfect_circles: true  # Detect and perfect circular arcs
+  circle_detection_threshold: 0.85  # Threshold for circle detection (0.85 = 85% circular)
+  angle_snap: true  # Snap angles to common geometric angles (0°, 45°, 90°, etc.)
+  angle_snap_threshold: 5  # Degrees within which to snap to common angles
 
 svg_output:
   # Stroke width for all paths
-  stroke_width: 1.0
+  stroke_width: 0.7  # Normal width
   
   # Stroke color
   stroke_color: "#000000"
